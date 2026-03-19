@@ -1,0 +1,38 @@
+# This is a Databricks asset bundle definition for autoloader_brz_slv.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: autoloader_brz_slv
+  uuid: 6882512c-e8cd-4580-abcc-2ce3f0d07b4f
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-1642f55a-1893.cloud.databricks.com
+      root_path: /Workspace/Users/cali_69@hotmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: bronze
+      schema: bronze
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-1642f55a-1893.cloud.databricks.com
+      root_path: /Workspace/Users/cali_69@hotmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: bronze
+      schema: bronze
+    permissions:
+      - user_name: cali_69@hotmail.com
+        level: CAN_MANAGE
