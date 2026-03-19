@@ -30,6 +30,7 @@ resources:
         - task_key: notebook_task
           notebook_task:
             notebook_path: ../src/github_bundle_notebook.ipynb
+            source: GIT
 
       environments:
         - environment_key: default
